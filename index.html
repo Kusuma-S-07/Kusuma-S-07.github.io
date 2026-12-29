@@ -1,842 +1,239 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Kusuma S | Portfolio</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #0c0b19;
-    color: #ffffff;
-    line-height: 1.7;
-}
-
-:root {
-    --purple: #8b5cf6;
-    --blue: #38bdf8;
-    --background: #151326;
-    --card: #1d1a35;
-    --text: #c9c7d8;
-}
-
-.container {
-    width: 88%;
-    max-width: 1150px;
-    margin: auto;
-}
-
-section {
-    padding: 85px 0;
-}
-
-.section-title {
-    text-align: center;
-    font-size: 32px;
-    margin-bottom: 40px;
-    color: var(--blue);
-}
-
-.highlight {
-    color: var(--purple);
-}
-
-/* NAVIGATION */
-
-header {
-    background: #151326;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    border-bottom: 1px solid #292442;
-}
-
-nav {
-    min-height: 70px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: var(--blue);
-}
-
-nav ul {
-    display: flex;
-    list-style: none;
-    gap: 23px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-nav a:hover {
-    color: var(--blue);
-}
-
-/* HERO */
-
-.hero {
-    min-height: 580px;
-    display: flex;
-    align-items: center;
-    background: linear-gradient(135deg, #0c0b19, #211746);
-}
-
-.hero-content {
-    max-width: 750px;
-}
-
-.hero h1 {
-    font-size: 52px;
-    margin: 15px 0;
-}
-
-.hero h2 {
-    color: var(--blue);
-    font-size: 25px;
-}
-
-.hero p {
-    color: var(--text);
-    margin: 20px 0;
-    max-width: 650px;
-}
-
-.btn {
-    display: inline-block;
-    padding: 12px 24px;
-    margin: 8px 8px 0 0;
-    background: var(--purple);
-    color: white;
-    text-decoration: none;
-    border-radius: 8px;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    background: #6d3edb;
-    transform: translateY(-3px);
-}
-
-/* ABOUT */
-
-.about-box {
-    background: var(--card);
-    padding: 30px;
-    border-radius: 14px;
-    border: 1px solid #30294c;
-}
-
-.about-box p {
-    color: var(--text);
-    margin-bottom: 12px;
-}
-
-/* SKILLS */
-
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 20px;
-}
-
-.skill-card {
-    background: var(--card);
-    padding: 25px;
-    text-align: center;
-    border-radius: 12px;
-    border: 1px solid #30294c;
-    transition: 0.3s;
-}
-
-.skill-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--purple);
-}
-
-.skill-card h3 {
-    color: var(--blue);
-    margin-bottom: 8px;
-}
-
-.skill-card p {
-    color: var(--text);
-    font-size: 14px;
-}
-
-/* INTERNSHIP */
-
-.internship-card {
-    background: var(--card);
-    padding: 28px;
-    border-radius: 12px;
-    border-left: 4px solid var(--purple);
-}
-
-.internship-card h3 {
-    color: var(--blue);
-}
-
-.internship-card p {
-    color: var(--text);
-    margin-top: 10px;
-}
-
-/* CERTIFICATES */
-
-.certificates {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 24px;
-}
-
-.certificate-card {
-    background: var(--card);
-    border: 1px solid #30294c;
-    border-radius: 13px;
-    padding: 15px;
-    transition: 0.3s;
-    overflow: hidden;
-}
-
-.certificate-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--blue);
-}
-
-.certificate-card img {
-    width: 100%;
-    height: 190px;
-    object-fit: contain;
-    background: #ffffff;
-    border-radius: 8px;
-    display: block;
-}
-
-.certificate-card h3 {
-    color: var(--blue);
-    font-size: 17px;
-    margin-top: 15px;
-}
-
-.certificate-card p {
-    color: var(--text);
-    font-size: 13px;
-    margin: 5px 0;
-}
-
-.view-btn {
-    display: inline-block;
-    background: var(--purple);
-    padding: 9px 15px;
-    color: white;
-    text-decoration: none;
-    border-radius: 6px;
-    margin-top: 12px;
-    font-size: 13px;
-}
-
-.view-btn:hover {
-    background: #6d3edb;
-}
-
-/* PROJECTS */
-
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 22px;
-}
-
-.project-card {
-    background: var(--card);
-    border: 1px solid #30294c;
-    padding: 25px;
-    border-radius: 12px;
-    transition: 0.3s;
-}
-
-.project-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--purple);
-}
-
-.project-card h3 {
-    color: var(--blue);
-    margin-bottom: 12px;
-}
-
-.project-card p {
-    color: var(--text);
-    font-size: 14px;
-}
-
-.project-card .tech {
-    color: #b69aff;
-    margin-top: 15px;
-}
-
-/* WORKSHOPS */
-
-.workshop-card {
-    background: var(--card);
-    border-radius: 12px;
-    padding: 22px;
-    margin-bottom: 18px;
-    border-left: 4px solid var(--blue);
-}
-
-.workshop-card h3 {
-    color: var(--blue);
-}
-
-.workshop-card p {
-    color: var(--text);
-}
-
-/* CONTACT */
-
-.contact-box {
-    text-align: center;
-    background: var(--card);
-    padding: 35px;
-    border-radius: 14px;
-}
-
-.contact-box p {
-    color: var(--text);
-    margin: 10px;
-}
-
-.contact-box a {
-    color: var(--blue);
-    text-decoration: none;
-}
-
-/* FOOTER */
-
-footer {
-    background: #151326;
-    text-align: center;
-    padding: 25px;
-    color: var(--text);
-    border-top: 1px solid #292442;
-}
-
-/* MOBILE */
-
-.menu-btn {
-    display: none;
-    background: none;
-    border: none;
-    color: white;
-    font-size: 26px;
-    cursor: pointer;
-}
-
-@media(max-width: 768px) {
-
-    nav {
-        flex-wrap: wrap;
-        padding: 15px 0;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kusuma S. — BCA student and aspiring software developer.">
+  <title>Kusuma S. | Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #090d18;
+      --surface: #111827;
+      --surface-2: #151f32;
+      --text: #edf2ff;
+      --muted: #9aa8bf;
+      --accent: #9b8cff;
+      --accent-2: #63d6e8;
+      --line: rgba(174, 190, 220, .14);
+      --max: 1080px;
     }
-
-    .menu-btn {
-        display: block;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(circle at 80% 0%, #192343 0, transparent 32%), var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
     }
-
-    nav ul {
-        display: none;
-        flex-direction: column;
-        width: 100%;
-        padding: 15px 0;
-        gap: 14px;
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(9, 13, 24, .82); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
     }
-
-    nav ul.show {
-        display: flex;
+    nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.15rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 25px; color: var(--muted); font-size: .9rem; }
+    .nav-links a:hover, .text-link:hover { color: var(--accent-2); }
+    .hero { min-height: 590px; display: grid; align-items: center; padding: 90px 0 80px; }
+    .eyebrow { color: var(--accent-2); font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { max-width: 780px; font-size: clamp(2.8rem, 7vw, 5.6rem); line-height: 1.04; letter-spacing: -.065em; margin: 20px 0; }
+    h1 span { color: var(--accent); }
+    .intro { max-width: 650px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; padding: 11px 19px;
+      border-radius: 9px; font-weight: 700; font-size: .9rem; transition: .2s ease;
+      border: 1px solid var(--line);
     }
-
-    .hero h1 {
-        font-size: 36px;
+    .btn.primary { background: var(--accent); color: #101020; border-color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.secondary:hover { border-color: var(--accent-2); color: var(--accent-2); }
+    section { padding: 78px 0; border-top: 1px solid var(--line); }
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.045em; margin-top: 5px; }
+    .section-head p { color: var(--muted); max-width: 650px; margin-top: 8px; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 25px; }
+    .panel, .project, .skill-group {
+      background: linear-gradient(145deg, rgba(21,31,50,.92), rgba(15,22,37,.92));
+      border: 1px solid var(--line); border-radius: 15px; padding: 25px;
     }
-
-    .hero h2 {
-        font-size: 20px;
+    .panel p { color: var(--muted); }
+    .quick-facts { display: grid; gap: 15px; }
+    .fact small { display: block; color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; }
+    .fact strong { font-size: 1rem; font-weight: 650; }
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-group h3 { font-size: 1rem; margin-bottom: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { color: #cbd5ed; background: rgba(155,140,255,.1); border: 1px solid rgba(155,140,255,.18); padding: 6px 10px; border-radius: 7px; font-size: .82rem; }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
+    .project { display: flex; flex-direction: column; min-height: 220px; }
+    .project-number { color: var(--accent-2); font-size: .76rem; font-weight: 700; letter-spacing: .12em; }
+    .project h3 { margin: 10px 0 8px; font-size: 1.15rem; }
+    .project p { color: var(--muted); font-size: .92rem; flex: 1; }
+    .project .tags { margin-top: 18px; }
+    .contact-box { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .contact-box p { color: var(--muted); max-width: 570px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .83rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .nav-links { gap: 13px; font-size: .8rem; }
+      .about-grid, .skills, .projects { grid-template-columns: 1fr; }
+      .hero { min-height: 520px; padding: 70px 0; }
+      section { padding: 60px 0; }
+      .contact-box { align-items: flex-start; flex-direction: column; }
     }
-
-    .section-title {
-        font-size: 27px;
+    @media (max-width: 460px) {
+      .wrap { width: min(100% - 28px, var(--max)); }
+      nav { min-height: 62px; }
+      .nav-links { gap: 10px; }
+      .nav-links a:nth-child(2) { display: none; }
+      .intro { font-size: 1rem; }
     }
-}
-</style>
+  </style>
 </head>
-
 <body>
-
-<!-- NAVIGATION -->
-
-<header>
-<div class="container">
-<nav>
-
-<div class="logo">Kusuma S.</div>
-
-<button class="menu-btn" onclick="toggleMenu()">☰</button>
-
-<ul id="navLinks">
-<li><a href="#home">Home</a></li>
-<li><a href="#about">About</a></li>
-<li><a href="#skills">Skills</a></li>
-<li><a href="#internship">Internship</a></li>
-<li><a href="#certificates">Certificates</a></li>
-<li><a href="#projects">Projects</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-
-</nav>
-</div>
-</header>
-
-
-<!-- HOME -->
-
-<section class="hero" id="home">
-<div class="container">
-
-<div class="hero-content">
-
-<h2>Hello, Welcome to My Portfolio!</h2>
-
-<h1>I'm <span class="highlight">Kusuma S</span></h1>
-
-<h2>BCA Student | Aspiring IT Professional</h2>
-
-<p>
-I am a Bachelor of Computer Applications student at
-St. Joseph's First Grade College, Mysuru.
-I am passionate about technology, programming,
-Artificial Intelligence and web development.
-I enjoy learning new technologies and improving
-my technical and problem-solving skills.
-</p>
-
-<a href="#about" class="btn">About Me</a>
-
-<a href="#certificates" class="btn">My Certificates</a>
-
-</div>
-</div>
-</section>
-
-
-<!-- ABOUT -->
-
-<section id="about">
-<div class="container">
-
-<h2 class="section-title">About Me</h2>
-
-<div class="about-box">
-
-<p>
-Hello! I'm Kusuma S, currently pursuing my
-Bachelor of Computer Applications (BCA).
-</p>
-
-<p>
-I am a second-year BCA student at
-St. Joseph's First Grade College, Mysuru.
-</p>
-
-<p>
-My interests include Python programming,
-web development, database management,
-Artificial Intelligence and Machine Learning.
-</p>
-
-<p>
-I believe in continuous learning, practical
-experience and building projects that help me
-develop my technical knowledge.
-</p>
-
-<p><strong>Education:</strong> Bachelor of Computer Applications</p>
-
-<p><strong>College:</strong> St. Joseph's First Grade College, Mysuru</p>
-
-<p><strong>Current Year:</strong> Second Year</p>
-
-</div>
-</div>
-</section>
-
-
-<!-- SKILLS -->
-
-<section id="skills">
-<div class="container">
-
-<h2 class="section-title">My Technical Skills</h2>
-
-<div class="skills-grid">
-
-<div class="skill-card">
-<h3>Python</h3>
-<p>Programming fundamentals, functions and problem solving.</p>
-</div>
-
-<div class="skill-card">
-<h3>C Programming</h3>
-<p>Fundamentals and programming concepts.</p>
-</div>
-
-<div class="skill-card">
-<h3>C#</h3>
-<p>Object-oriented programming and .NET fundamentals.</p>
-</div>
-
-<div class="skill-card">
-<h3>HTML & CSS</h3>
-<p>Web page structure and styling.</p>
-</div>
-
-<div class="skill-card">
-<h3>JavaScript</h3>
-<p>Learning interactive web development.</p>
-</div>
-
-<div class="skill-card">
-<h3>MongoDB</h3>
-<p>Database operations and CRUD practice.</p>
-</div>
-
-<div class="skill-card">
-<h3>SQL</h3>
-<p>Database concepts and queries.</p>
-</div>
-
-<div class="skill-card">
-<h3>Postman</h3>
-<p>API testing and backend communication.</p>
-</div>
-
-</div>
-</div>
-</section>
-
-
-<!-- INTERNSHIP -->
-
-<section id="internship">
-<div class="container">
-
-<h2 class="section-title">Internship Experience</h2>
-
-<div class="internship-card">
-
-<h3>AI Internship – TopGrade Innovation</h3>
-
-<p>
-Participated in AI-related internship and training
-activities to develop knowledge of Artificial
-Intelligence and emerging technologies.
-</p>
-
-<p><strong>Focus:</strong> Artificial Intelligence and Machine Learning</p>
-
-<p><strong>Experience:</strong> Training, learning and project activities</p>
-
-</div>
-
-</div>
-</section>
-
-
-<!-- CERTIFICATES -->
-
-<section id="certificates">
-<div class="container">
-
-<h2 class="section-title">My Certificates & Achievements</h2>
-
-<div class="certificates">
-
-
-<div class="certificate-card">
-<a href="Certificates/internship.jpg" target="_blank">
-<img src="Certificates/internship.jpg" alt="Internship Certificate">
-</a>
-<h3>AI Internship</h3>
-<p>TopGrade Innovation</p>
-<a class="view-btn" href="Certificates/internship.jpg" target="_blank">View Certificate ↗</a>
-</div>
-
-
-<div class="certificate-card">
-<a href="Certificates/python.png" target="_blank">
-<img src="Certificates/python.png" alt="Python Certificate">
-</a>
-<h3>Foundations of Python</h3>
-<p>Python Programming</p>
-<a class="view-btn" href="Certificates/python.png" target="_blank">View Certificate ↗</a>
-</div>
-
-
-<div class="certificate-card">
-<a href="Certificates/ai-ml.jpg" target="_blank">
-<img src="Certificates/ai-ml.jpg" alt="AI ML Certificate">
-</a>
-<h3>AI & ML Foundations</h3>
-<p>Omnikon</p>
-<a class="view-btn" href="Certificates/ai-ml.jpg" target="_blank">View Certificate ↗</a>
-</div>
-
-
-<div class="certificate-card">
-<a href="Certificates/generative-ai.jpg" target="_blank">
-<img src="Certificates/generative-ai.jpg" alt="Generative AI Certificate">
-</a>
-<h3>Generative AI</h3>
-<p>AI Learning and Development</p>
-<a class="view-btn" href="Certificates/generative-ai.jpg" target="_blank">View Certificate ↗</a>
-</div>
-
-
-<div class="certificate-card">
-<a href="Certificates/sql.jpg" target="_blank">
-<img src="Certificates/sql.jpg" alt="SQL Certificate">
-</a>
-<h3>SQL Certificate</h3>
-<p>Database Learning</p>
-<a class="view-btn" href="Certificates/sql.jpg" target="_blank">View Certificate ↗</a>
-</div>
-
-
-<div class="certificate-card">
-<a href="Certificates/frontend.jpg" target="_blank">
-<img src="Certificates/frontend.jpg" alt="Frontend Ignite Certificate">
-</a>
-<h3>Frontend Ignite Workshop</h3>
-<p>St. Joseph's First Grade College · August 2026</p>
-<a class="view-btn" href="Certificates/frontend.jpg" target="_blank">View Certificate ↗</a>
-</div>
-
-
-<div class="certificate-card">
-<a href="Certificates/yuva-ai.png" target="_blank">
-<img src="Certificates/yuva-ai.png" alt="Yuva AI Certificate">
-</a>
-<h3>Yuva AI for All</h3>
-<p>AI Learning Programme</p>
-<a class="view-btn" href="Certificates/yuva-ai.png" target="_blank">View Certificate ↗</a>
-</div>
-
-
-<div class="certificate-card">
-<a href="Certificates/genai-quiz.jpg" target="_blank">
-<img src="Certificates/genai-quiz.jpg" alt="GenAI Quiz Certificate">
-</a>
-<h3>AI & ML Knowledge Challenge</h3>
-<p>Omnikon × Unstop · 2026</p>
-<a class="view-btn" href="Certificates/genai-quiz.jpg" target="_blank">View Certificate ↗</a>
-</div>
-
-
-<div class="certificate-card">
-<a href="Certificates/frostfest.jpg" target="_blank">
-<img src="Certificates/frostfest.jpg" alt="Gemini FrostFest Certificate">
-</a>
-<h3>Gemini FrostFest</h3>
-<p>AI Learning and Participation</p>
-<a class="view-btn" href="Certificates/frostfest.jpg" target="_blank">View Certificate ↗</a>
-</div>
-
-
-<div class="certificate-card">
-<a href="Certificates/genai-automation.jpg" target="_blank">
-<img src="Certificates/genai-automation.jpg" alt="GenAI and Automation Quiz Certificate">
-</a>
-<h3>PDH GenAI & Automation Quiz 2026</h3>
-<p>Prayagraj DevHub × Unstop · 25 October 2026</p>
-<a class="view-btn" href="Certificates/genai-automation.jpg" target="_blank">View Certificate ↗</a>
-</div>
-
-
-<div class="certificate-card">
-<a href="Certificates/ai-ml-mastery.jpg" target="_blank">
-<img src="Certificates/ai-ml-mastery.jpg" alt="AI ML Mastery Certificate">
-</a>
-<h3>AI ML Mastery</h3>
-<p>Unstop</p>
-<a class="view-btn" href="Certificates/ai-ml-mastery.jpg" target="_blank">View Certificate ↗</a>
-</div>
-
-
-<div class="certificate-card">
-<a href="Certificates/c-programming.png" target="_blank">
-<img src="Certificates/c-programming.png" alt="C Programming Certificate">
-</a>
-<h3>C Programming</h3>
-<p>AIMT · 35 Hours · A Grade</p>
-<a class="view-btn" href="Certificates/c-programming.png" target="_blank">View Certificate ↗</a>
-</div>
-
-
-</div>
-</div>
-</section>
-
-
-<!-- PROJECTS -->
-
-<section id="projects">
-<div class="container">
-
-<h2 class="section-title">My Projects & Practice</h2>
-
-<div class="projects-grid">
-
-<div class="project-card">
-<h3>Smart Waste Collection Route Optimizer</h3>
-<p>
-A project concept for prioritising public waste bins
-based on their fill levels and planning efficient
-waste collection routes.
-</p>
-<p class="tech">Python · Data Structures · Algorithms</p>
-</div>
-
-<div class="project-card">
-<h3>Student Management System</h3>
-<p>
-A practice project focused on student information
-management and database operations.
-</p>
-<p class="tech">Python · C# · SQL · MongoDB</p>
-</div>
-
-<div class="project-card">
-<h3>API Testing Practice</h3>
-<p>
-Practising API requests, backend communication,
-CRUD operations and testing using Postman.
-</p>
-<p class="tech">Postman · REST API · MongoDB</p>
-</div>
-
-<div class="project-card">
-<h3>Personal Portfolio Website</h3>
-<p>
-A personal website to showcase my skills,
-certificates, learning journey and projects.
-</p>
-<p class="tech">HTML · CSS · JavaScript</p>
-</div>
-
-</div>
-</div>
-</section>
-
-
-<!-- WORKSHOPS -->
-
-<section id="workshops">
-<div class="container">
-
-<h2 class="section-title">Workshops & Activities</h2>
-
-<div class="workshop-card">
-<h3>Frontend Ignite</h3>
-<p>
-Two-Day Inter-College Workshop organised by
-St. Joseph's First Grade College, Mysuru.
-18–19 August 2026.
-</p>
-</div>
-
-<div class="workshop-card">
-<h3>PDH GenAI & Automation Quiz</h3>
-<p>
-Participated in the quiz organised by
-Prayagraj DevHub in collaboration with Unstop.
-</p>
-</div>
-
-<div class="workshop-card">
-<h3>Omnikon AI & ML Knowledge Challenge</h3>
-<p>
-Participated in the AI & ML Foundations Quiz 2026
-organised by Omnikon.
-</p>
-</div>
-
-</div>
-</section>
-
-
-<!-- CONTACT -->
-
-<section id="contact">
-<div class="container">
-
-<h2 class="section-title">Contact Me</h2>
-
-<div class="contact-box">
-
-<h3>Let's Connect!</h3>
-
-<p>
-I am interested in learning opportunities,
-technical projects and suitable IT internships.
-</p>
-
-<p>Email: <a href="mailto:YOUR_EMAIL@gmail.com">YOUR_EMAIL@gmail.com</a></p>
-
-<p>Location: Mysuru, Karnataka, India</p>
-
-</div>
-</div>
-</section>
-
-
-<!-- FOOTER -->
-
-<footer>
-<p>© 2026 Kusuma S | Personal Portfolio</p>
-<p>Designed with HTML, CSS & JavaScript</p>
-</footer>
-
-
-<script>
-
-function toggleMenu() {
-    document.getElementById("navLinks").classList.toggle("show");
-}
-
-document.querySelectorAll("#navLinks a").forEach(link => {
-    link.addEventListener("click", () => {
-        document.getElementById("navLinks").classList.remove("show");
-    });
-});
-
-</script>
-
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">KUSUMA<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div>
+        <p class="eyebrow">BCA Student · Aspiring Software Developer</p>
+        <h1>Hi, I'm Kusuma.<br>I build things with <span>code.</span></h1>
+        <p class="intro">
+          I’m a Bachelor of Computer Applications student developing my skills in programming,
+          web development and databases. I enjoy learning by building practical projects
+          and turning ideas into useful software.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work</a>
+          <a class="btn secondary" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">A little about me</p>
+          <h2>Curious mind. Practical learner.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>
+              I’m currently pursuing my BCA and building a strong foundation in software
+              development. My learning includes Python, C#, front-end technologies and
+              database management. I’m interested in creating clear, reliable solutions,
+              improving through hands-on practice and collaborating on meaningful projects.
+            </p>
+          </div>
+          <div class="panel quick-facts">
+            <div class="fact"><small>Education</small><strong>Bachelor of Computer Applications</strong></div>
+            <div class="fact"><small>Current focus</small><strong>Software & Web Development</strong></div>
+            <div class="fact"><small>Based in</small><strong>Mysuru, Karnataka, India</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">What I work with</p>
+          <h2>Technical skills</h2>
+          <p>Technologies and tools I’m learning and using in coursework and projects.</p>
+        </div>
+        <div class="skills">
+          <div class="skill-group">
+            <h3>Programming</h3>
+            <div class="tags"><span class="tag">Python</span><span class="tag">C#</span><span class="tag">JavaScript</span></div>
+          </div>
+          <div class="skill-group">
+            <h3>Web development</h3>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Frontend basics</span></div>
+          </div>
+          <div class="skill-group">
+            <h3>Database & tools</h3>
+            <div class="tags"><span class="tag">MongoDB</span><span class="tag">SQL</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Postman</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Selected work</p>
+          <h2>Projects</h2>
+          <p>A few projects and practical exercises from my development journey.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <span class="project-number">PROJECT 01</span>
+            <h3>Smart Waste Collection Route Optimizer</h3>
+            <p>A project concept for prioritising public waste bins using fill-level information and planning efficient collection routes.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Algorithms</span></div>
+          </article>
+          <article class="project">
+            <span class="project-number">PROJECT 02</span>
+            <h3>Student Query Chatbot</h3>
+            <p>A beginner-friendly chatbot concept designed to answer common student questions through a simple conversational interface.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Chatbot</span></div>
+          </article>
+          <article class="project">
+            <span class="project-number">PRACTICE 03</span>
+            <h3>MongoDB CRUD Practice</h3>
+            <p>Hands-on database exercises covering creating, reading, updating and deleting records, with API testing practice.</p>
+            <div class="tags"><span class="tag">MongoDB</span><span class="tag">Postman</span></div>
+          </article>
+          <article class="project">
+            <span class="project-number">PRACTICE 04</span>
+            <h3>Personal Portfolio Website</h3>
+            <p>A responsive, single-page developer portfolio built to present my background, technical skills and project work.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2>Let's connect.</h2>
+            <p>I’m interested in learning opportunities, collaborative projects and suitable entry-level development experiences.</p>
+          </div>
+          <!-- Replace the placeholder email and GitHub URL with your own details. -->
+          <div class="actions">
+            <a class="btn primary" href="mailto:your.email@example.com">Email me</a>
+            <a class="btn secondary" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Kusuma S.</span>
+      <span>Designed and built with HTML, CSS & JavaScript.</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
