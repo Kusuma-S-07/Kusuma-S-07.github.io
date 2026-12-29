@@ -1,55 +1,842 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Kusuma S | Portfolio</title>
+
 <style>
-:root{color-scheme:light;--bg:#f6f7fb;--ink:#1d1f3a;--accent:#4b3fc4;--band:#2b236f;--on:#ffffff;--line:#d5d6e8}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#15162b;--ink:#e9e9f6;--accent:#aaa2ff;--band:#2b236f;--on:#ffffff;--line:#34365a}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
-header{background:var(--band);color:var(--on);padding:56px 24px}
-.wrap{max-width:720px;margin:auto}
-h1{font-size:3rem;line-height:1.1;margin:0 0 12px}
-a{color:var(--accent)}
-h2{color:var(--accent);margin:40px 0 8px}
-main{padding:0 24px 48px}
-ul{padding:0;list-style:none}
-li{padding:10px 0;border-bottom:1px solid var(--line)}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0c0b19;
+    color: #ffffff;
+    line-height: 1.7;
+}
+
+:root {
+    --purple: #8b5cf6;
+    --blue: #38bdf8;
+    --background: #151326;
+    --card: #1d1a35;
+    --text: #c9c7d8;
+}
+
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+section {
+    padding: 85px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: var(--blue);
+}
+
+.highlight {
+    color: var(--purple);
+}
+
+/* NAVIGATION */
+
+header {
+    background: #151326;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #292442;
+}
+
+nav {
+    min-height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 23px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #0c0b19, #211746);
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    margin: 15px 0;
+}
+
+.hero h2 {
+    color: var(--blue);
+    font-size: 25px;
+}
+
+.hero p {
+    color: var(--text);
+    margin: 20px 0;
+    max-width: 650px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    margin: 8px 8px 0 0;
+    background: var(--purple);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #6d3edb;
+    transform: translateY(-3px);
+}
+
+/* ABOUT */
+
+.about-box {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid #30294c;
+}
+
+.about-box p {
+    color: var(--text);
+    margin-bottom: 12px;
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--card);
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid #30294c;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--purple);
+}
+
+.skill-card h3 {
+    color: var(--blue);
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* INTERNSHIP */
+
+.internship-card {
+    background: var(--card);
+    padding: 28px;
+    border-radius: 12px;
+    border-left: 4px solid var(--purple);
+}
+
+.internship-card h3 {
+    color: var(--blue);
+}
+
+.internship-card p {
+    color: var(--text);
+    margin-top: 10px;
+}
+
+/* CERTIFICATES */
+
+.certificates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+.certificate-card {
+    background: var(--card);
+    border: 1px solid #30294c;
+    border-radius: 13px;
+    padding: 15px;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.certificate-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue);
+}
+
+.certificate-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 8px;
+    display: block;
+}
+
+.certificate-card h3 {
+    color: var(--blue);
+    font-size: 17px;
+    margin-top: 15px;
+}
+
+.certificate-card p {
+    color: var(--text);
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.view-btn {
+    display: inline-block;
+    background: var(--purple);
+    padding: 9px 15px;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.view-btn:hover {
+    background: #6d3edb;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid #30294c;
+    padding: 25px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--purple);
+}
+
+.project-card h3 {
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.project-card .tech {
+    color: #b69aff;
+    margin-top: 15px;
+}
+
+/* WORKSHOPS */
+
+.workshop-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--blue);
+}
+
+.workshop-card h3 {
+    color: var(--blue);
+}
+
+.workshop-card p {
+    color: var(--text);
+}
+
+/* CONTACT */
+
+.contact-box {
+    text-align: center;
+    background: var(--card);
+    padding: 35px;
+    border-radius: 14px;
+}
+
+.contact-box p {
+    color: var(--text);
+    margin: 10px;
+}
+
+.contact-box a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+/* FOOTER */
+
+footer {
+    background: #151326;
+    text-align: center;
+    padding: 25px;
+    color: var(--text);
+    border-top: 1px solid #292442;
+}
+
+/* MOBILE */
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+@media(max-width: 768px) {
+
+    nav {
+        flex-wrap: wrap;
+        padding: 15px 0;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        padding: 15px 0;
+        gap: 14px;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero h2 {
+        font-size: 20px;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+}
 </style>
 </head>
+
 <body>
-<header><div class="wrap">
-<h1>Kusuma S</h1>
-<p>Second-year BCA student learning programming and artificial intelligence.</p>
-</div></header>
-<main class="wrap">
-<h2>Skills</h2>
-<ul>
-<li><b>Programming:</b> C, Python (foundations)</li>
-<li><b>Database:</b> SQL (introductory)</li>
-<li><b>AI:</b> Artificial intelligence, machine learning, generative AI</li>
-<li><b>Web:</b> Frontend basics</li>
+
+<!-- NAVIGATION -->
+
+<header>
+<div class="container">
+<nav>
+
+<div class="logo">Kusuma S.</div>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<ul id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#internship">Internship</a></li>
+<li><a href="#certificates">Certificates</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
 </ul>
-<h2>Internship</h2>
-<p><b>Artificial Intelligence intern, TopGrade Innovation</b><br>10 August to 14 October 2026 · <a href="internship.jpg">View certificate</a></p>
-<h2>Courses and certificates</h2>
-<ul>
-<li>Foundations of Python, Cursa (2026) · <a href="python.png">View certificate</a></li>
-<li>AI ML Mastery, Unstop · <a href="ai-ml.jpg">View certificate</a></li>
-<li>Introduction to Generative AI Studio, Simplilearn SkillUp (2026) · <a href="generative-ai.jpg">View certificate</a></li>
-<li>Introduction to SQL, Simplilearn SkillUp (2026) · <a href="sql.jpg">View certificate</a></li>
-<li>C Programming, 35 hours, A grade</li>
-</ul>
-<h2>Workshops and events</h2>
-<ul>
-<li>Frontend Ignite, two-day workshop, St. Joseph’s First Grade College, Mysuru (2026) · <a href="frontend.jpg">View certificate</a></li>
-<li>Yuva AI for All, participation (2026) · <a href="yuva-ai.png">View certificate</a></li>
-<li>PDH GenAI and Automation Quiz (2026) · <a href="genai-quiz.jpg">View certificate</a></li>
-<li>PDH Gemini FrostFest quiz (2026) · <a href="frostfest.jpg">View certificate</a></li>
-</ul>
-<h2>Projects</h2>
-<p>My first project is coming soon.</p>
-</main>
+
+</nav>
+</div>
+</header>
+
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+<div class="container">
+
+<div class="hero-content">
+
+<h2>Hello, Welcome to My Portfolio!</h2>
+
+<h1>I'm <span class="highlight">Kusuma S</span></h1>
+
+<h2>BCA Student | Aspiring IT Professional</h2>
+
+<p>
+I am a Bachelor of Computer Applications student at
+St. Joseph's First Grade College, Mysuru.
+I am passionate about technology, programming,
+Artificial Intelligence and web development.
+I enjoy learning new technologies and improving
+my technical and problem-solving skills.
+</p>
+
+<a href="#about" class="btn">About Me</a>
+
+<a href="#certificates" class="btn">My Certificates</a>
+
+</div>
+</div>
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+<h2 class="section-title">About Me</h2>
+
+<div class="about-box">
+
+<p>
+Hello! I'm Kusuma S, currently pursuing my
+Bachelor of Computer Applications (BCA).
+</p>
+
+<p>
+I am a second-year BCA student at
+St. Joseph's First Grade College, Mysuru.
+</p>
+
+<p>
+My interests include Python programming,
+web development, database management,
+Artificial Intelligence and Machine Learning.
+</p>
+
+<p>
+I believe in continuous learning, practical
+experience and building projects that help me
+develop my technical knowledge.
+</p>
+
+<p><strong>Education:</strong> Bachelor of Computer Applications</p>
+
+<p><strong>College:</strong> St. Joseph's First Grade College, Mysuru</p>
+
+<p><strong>Current Year:</strong> Second Year</p>
+
+</div>
+</div>
+</section>
+
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="container">
+
+<h2 class="section-title">My Technical Skills</h2>
+
+<div class="skills-grid">
+
+<div class="skill-card">
+<h3>Python</h3>
+<p>Programming fundamentals, functions and problem solving.</p>
+</div>
+
+<div class="skill-card">
+<h3>C Programming</h3>
+<p>Fundamentals and programming concepts.</p>
+</div>
+
+<div class="skill-card">
+<h3>C#</h3>
+<p>Object-oriented programming and .NET fundamentals.</p>
+</div>
+
+<div class="skill-card">
+<h3>HTML & CSS</h3>
+<p>Web page structure and styling.</p>
+</div>
+
+<div class="skill-card">
+<h3>JavaScript</h3>
+<p>Learning interactive web development.</p>
+</div>
+
+<div class="skill-card">
+<h3>MongoDB</h3>
+<p>Database operations and CRUD practice.</p>
+</div>
+
+<div class="skill-card">
+<h3>SQL</h3>
+<p>Database concepts and queries.</p>
+</div>
+
+<div class="skill-card">
+<h3>Postman</h3>
+<p>API testing and backend communication.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- INTERNSHIP -->
+
+<section id="internship">
+<div class="container">
+
+<h2 class="section-title">Internship Experience</h2>
+
+<div class="internship-card">
+
+<h3>AI Internship – TopGrade Innovation</h3>
+
+<p>
+Participated in AI-related internship and training
+activities to develop knowledge of Artificial
+Intelligence and emerging technologies.
+</p>
+
+<p><strong>Focus:</strong> Artificial Intelligence and Machine Learning</p>
+
+<p><strong>Experience:</strong> Training, learning and project activities</p>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- CERTIFICATES -->
+
+<section id="certificates">
+<div class="container">
+
+<h2 class="section-title">My Certificates & Achievements</h2>
+
+<div class="certificates">
+
+
+<div class="certificate-card">
+<a href="Certificates/internship.jpg" target="_blank">
+<img src="Certificates/internship.jpg" alt="Internship Certificate">
+</a>
+<h3>AI Internship</h3>
+<p>TopGrade Innovation</p>
+<a class="view-btn" href="Certificates/internship.jpg" target="_blank">View Certificate ↗</a>
+</div>
+
+
+<div class="certificate-card">
+<a href="Certificates/python.png" target="_blank">
+<img src="Certificates/python.png" alt="Python Certificate">
+</a>
+<h3>Foundations of Python</h3>
+<p>Python Programming</p>
+<a class="view-btn" href="Certificates/python.png" target="_blank">View Certificate ↗</a>
+</div>
+
+
+<div class="certificate-card">
+<a href="Certificates/ai-ml.jpg" target="_blank">
+<img src="Certificates/ai-ml.jpg" alt="AI ML Certificate">
+</a>
+<h3>AI & ML Foundations</h3>
+<p>Omnikon</p>
+<a class="view-btn" href="Certificates/ai-ml.jpg" target="_blank">View Certificate ↗</a>
+</div>
+
+
+<div class="certificate-card">
+<a href="Certificates/generative-ai.jpg" target="_blank">
+<img src="Certificates/generative-ai.jpg" alt="Generative AI Certificate">
+</a>
+<h3>Generative AI</h3>
+<p>AI Learning and Development</p>
+<a class="view-btn" href="Certificates/generative-ai.jpg" target="_blank">View Certificate ↗</a>
+</div>
+
+
+<div class="certificate-card">
+<a href="Certificates/sql.jpg" target="_blank">
+<img src="Certificates/sql.jpg" alt="SQL Certificate">
+</a>
+<h3>SQL Certificate</h3>
+<p>Database Learning</p>
+<a class="view-btn" href="Certificates/sql.jpg" target="_blank">View Certificate ↗</a>
+</div>
+
+
+<div class="certificate-card">
+<a href="Certificates/frontend.jpg" target="_blank">
+<img src="Certificates/frontend.jpg" alt="Frontend Ignite Certificate">
+</a>
+<h3>Frontend Ignite Workshop</h3>
+<p>St. Joseph's First Grade College · August 2026</p>
+<a class="view-btn" href="Certificates/frontend.jpg" target="_blank">View Certificate ↗</a>
+</div>
+
+
+<div class="certificate-card">
+<a href="Certificates/yuva-ai.png" target="_blank">
+<img src="Certificates/yuva-ai.png" alt="Yuva AI Certificate">
+</a>
+<h3>Yuva AI for All</h3>
+<p>AI Learning Programme</p>
+<a class="view-btn" href="Certificates/yuva-ai.png" target="_blank">View Certificate ↗</a>
+</div>
+
+
+<div class="certificate-card">
+<a href="Certificates/genai-quiz.jpg" target="_blank">
+<img src="Certificates/genai-quiz.jpg" alt="GenAI Quiz Certificate">
+</a>
+<h3>AI & ML Knowledge Challenge</h3>
+<p>Omnikon × Unstop · 2026</p>
+<a class="view-btn" href="Certificates/genai-quiz.jpg" target="_blank">View Certificate ↗</a>
+</div>
+
+
+<div class="certificate-card">
+<a href="Certificates/frostfest.jpg" target="_blank">
+<img src="Certificates/frostfest.jpg" alt="Gemini FrostFest Certificate">
+</a>
+<h3>Gemini FrostFest</h3>
+<p>AI Learning and Participation</p>
+<a class="view-btn" href="Certificates/frostfest.jpg" target="_blank">View Certificate ↗</a>
+</div>
+
+
+<div class="certificate-card">
+<a href="Certificates/genai-automation.jpg" target="_blank">
+<img src="Certificates/genai-automation.jpg" alt="GenAI and Automation Quiz Certificate">
+</a>
+<h3>PDH GenAI & Automation Quiz 2026</h3>
+<p>Prayagraj DevHub × Unstop · 25 October 2026</p>
+<a class="view-btn" href="Certificates/genai-automation.jpg" target="_blank">View Certificate ↗</a>
+</div>
+
+
+<div class="certificate-card">
+<a href="Certificates/ai-ml-mastery.jpg" target="_blank">
+<img src="Certificates/ai-ml-mastery.jpg" alt="AI ML Mastery Certificate">
+</a>
+<h3>AI ML Mastery</h3>
+<p>Unstop</p>
+<a class="view-btn" href="Certificates/ai-ml-mastery.jpg" target="_blank">View Certificate ↗</a>
+</div>
+
+
+<div class="certificate-card">
+<a href="Certificates/c-programming.png" target="_blank">
+<img src="Certificates/c-programming.png" alt="C Programming Certificate">
+</a>
+<h3>C Programming</h3>
+<p>AIMT · 35 Hours · A Grade</p>
+<a class="view-btn" href="Certificates/c-programming.png" target="_blank">View Certificate ↗</a>
+</div>
+
+
+</div>
+</div>
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container">
+
+<h2 class="section-title">My Projects & Practice</h2>
+
+<div class="projects-grid">
+
+<div class="project-card">
+<h3>Smart Waste Collection Route Optimizer</h3>
+<p>
+A project concept for prioritising public waste bins
+based on their fill levels and planning efficient
+waste collection routes.
+</p>
+<p class="tech">Python · Data Structures · Algorithms</p>
+</div>
+
+<div class="project-card">
+<h3>Student Management System</h3>
+<p>
+A practice project focused on student information
+management and database operations.
+</p>
+<p class="tech">Python · C# · SQL · MongoDB</p>
+</div>
+
+<div class="project-card">
+<h3>API Testing Practice</h3>
+<p>
+Practising API requests, backend communication,
+CRUD operations and testing using Postman.
+</p>
+<p class="tech">Postman · REST API · MongoDB</p>
+</div>
+
+<div class="project-card">
+<h3>Personal Portfolio Website</h3>
+<p>
+A personal website to showcase my skills,
+certificates, learning journey and projects.
+</p>
+<p class="tech">HTML · CSS · JavaScript</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- WORKSHOPS -->
+
+<section id="workshops">
+<div class="container">
+
+<h2 class="section-title">Workshops & Activities</h2>
+
+<div class="workshop-card">
+<h3>Frontend Ignite</h3>
+<p>
+Two-Day Inter-College Workshop organised by
+St. Joseph's First Grade College, Mysuru.
+18–19 August 2026.
+</p>
+</div>
+
+<div class="workshop-card">
+<h3>PDH GenAI & Automation Quiz</h3>
+<p>
+Participated in the quiz organised by
+Prayagraj DevHub in collaboration with Unstop.
+</p>
+</div>
+
+<div class="workshop-card">
+<h3>Omnikon AI & ML Knowledge Challenge</h3>
+<p>
+Participated in the AI & ML Foundations Quiz 2026
+organised by Omnikon.
+</p>
+</div>
+
+</div>
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+
+<h2 class="section-title">Contact Me</h2>
+
+<div class="contact-box">
+
+<h3>Let's Connect!</h3>
+
+<p>
+I am interested in learning opportunities,
+technical projects and suitable IT internships.
+</p>
+
+<p>Email: <a href="mailto:YOUR_EMAIL@gmail.com">YOUR_EMAIL@gmail.com</a></p>
+
+<p>Location: Mysuru, Karnataka, India</p>
+
+</div>
+</div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+<p>© 2026 Kusuma S | Personal Portfolio</p>
+<p>Designed with HTML, CSS & JavaScript</p>
+</footer>
+
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+document.querySelectorAll("#navLinks a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("show");
+    });
+});
+
+</script>
+
 </body>
 </html>
